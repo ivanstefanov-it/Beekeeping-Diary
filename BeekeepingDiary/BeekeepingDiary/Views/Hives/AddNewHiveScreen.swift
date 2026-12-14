@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import SwiftData
 
 struct AddNewHiveScreen: View {
     let apiary: Apiary

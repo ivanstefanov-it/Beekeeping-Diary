@@ -1,9 +1,12 @@
 import SwiftUI
+import StoreKit
+import SwiftData
 
 struct AddNewInspectionScreen: View {
     let hive: Hive
     @State private var viewModel: CreateNewInspectionViewModel
     @Environment(\.dismiss) var dismiss
+    @Environment(\.requestReview) var requestReview
     @Environment(\.modelContext) private var context
     
     var body: some View {
@@ -308,6 +311,7 @@ struct AddNewInspectionScreen: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") {
                     viewModel.save(context: context)
+                    ReviewManager.shared.registerAction(requestReview: requestReview)
                     dismiss()
                 }
             }
